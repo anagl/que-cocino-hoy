@@ -1,0 +1,85 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #25231f;
+  background: #f7f4ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.6;
+}
+
+header {
+  padding: 3rem 1.25rem;
+  text-align: center;
+  color: #fff;
+  background: #315b45;
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
+header p {
+  margin: 0.5rem 0 0;
+}
+
+main {
+  width: min(100% - 2rem, 72rem);
+  margin: 2rem auto;
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+#ingredient {
+  display: block;
+  width: min(100%, 28rem);
+  margin-top: 0.4rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #77736a;
+  border-radius: 0.5rem;
+  font: inherit;
+  background: #fff;
+}
+
+#recipe-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+#recipe-list article {
+  padding: 1.25rem;
+  border: 1px solid #ded8cb;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 0.25rem 0.75rem rgb(37 35 31 / 7%);
+}
+
+#recipe-list h3 {
+  margin-top: 0;
+  color: #234632;
+}
+
+#recipe-list h4 {
+  margin-bottom: 0.25rem;
+}
+
+#recipe-list ul,
+#recipe-list ol {
+  margin-top: 0;
+  padding-left: 1.4rem;
+}
+
+:focus-visible {
+  outline: 3px solid #b45309;
+  outline-offset: 3px;
+}

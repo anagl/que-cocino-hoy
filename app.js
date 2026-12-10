@@ -1,0 +1,72 @@
+const recipes = [
+  {
+    title: "Pasta con tomate",
+    ingredients: ["Pasta", "Tomate", "Aceite de oliva"],
+    steps: ["Cuece la pasta según las instrucciones del paquete.", "Calienta el tomate con un poco de aceite.", "Mezcla la salsa con la pasta."]
+  },
+  {
+    title: "Tortilla de patata sencilla",
+    ingredients: ["Patata", "Huevo", "Aceite de oliva"],
+    steps: ["Corta la patata en láminas finas.", "Cocina la patata en una sartén hasta que esté tierna.", "Añade el huevo batido y cocina la tortilla por ambos lados."]
+  },
+  {
+    title: "Ensalada de tomate y queso",
+    ingredients: ["Tomate", "Queso", "Aceite de oliva"],
+    steps: ["Corta el tomate y el queso.", "Colócalos en un plato.", "Aliña con aceite de oliva."]
+  }
+];
+
+const recipeList = document.querySelector("#recipe-list");
+const ingredientInput = document.querySelector("#ingredient");
+
+function renderRecipes(recipesToShow) {
+  if (recipesToShow.length === 0) {
+    const message = document.createElement("p");
+    message.textContent = "No hay recetas con ese ingrediente. Prueba con otro.";
+    recipeList.replaceChildren(message);
+    return;
+  }
+
+  const recipeCards = recipesToShow.map((recipe) => {
+    const card = document.createElement("article");
+    const title = document.createElement("h3");
+    title.textContent = recipe.title;
+
+    const ingredientsHeading = document.createElement("h4");
+    ingredientsHeading.textContent = "Ingredientes";
+    const ingredientsList = document.createElement("ul");
+    recipe.ingredients.forEach((ingredient) => {
+      const item = document.createElement("li");
+      item.textContent = ingredient;
+      ingredientsList.append(item);
+    });
+
+    const stepsHeading = document.createElement("h4");
+    stepsHeading.textContent = "Preparación";
+    const stepsList = document.createElement("ol");
+    recipe.steps.forEach((step) => {
+      const item = document.createElement("li");
+      item.textContent = step;
+      stepsList.append(item);
+    });
+
+    card.append(title, ingredientsHeading, ingredientsList, stepsHeading, stepsList);
+    return card;
+  });
+
+  recipeList.replaceChildren(...recipeCards);
+}
+
+function filterRecipes() {
+  const query = ingredientInput.value.trim().toLocaleLowerCase("es");
+  const matchingRecipes = recipes.filter((recipe) =>
+    recipe.ingredients.some((ingredient) =>
+      ingredient.toLocaleLowerCase("es").includes(query)
+    )
+  );
+
+  renderRecipes(matchingRecipes);
+}
+
+ingredientInput.addEventListener("input", filterRecipes);
+renderRecipes(recipes);

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Encuentra recetas sencillas con lo que tienes en casa." />
+    <title>¿Qué cocino hoy?</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <h1>¿Qué cocino hoy?</h1>
+      <p>Encuentra una receta con ingredientes que ya tienes.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="search-title">
+        <h2 id="search-title">Busca por ingrediente</h2>
+        <label for="ingredient">Escribe un ingrediente</label>
+        <input id="ingredient" name="ingredient" type="search" placeholder="Por ejemplo: tomate" />
+      </section>
+
+      <section aria-labelledby="recipes-title">
+        <h2 id="recipes-title">Recetas</h2>
+        <div id="recipe-list" aria-live="polite">
+          <p>Pronto aparecerán aquí las recetas.</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
