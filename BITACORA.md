@@ -57,5 +57,10 @@ Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, si
 - Ambas pruebas usan `loadApp()` para empezar con una simulación nueva de la página en cada caso.
 - Resultado de `node --test` en Ubuntu 24.04 WSL con Node `v24.22.2`: dos pruebas superadas y ningún fallo.
 
+## 2026-12-11 — Pruebas automáticas en GitHub Actions
+- El PR #4 añadió la prueba que comprueba que vuelven las tres recetas al borrar una búsqueda sin resultados.
+- El PR #5 integró `.github/workflows/pruebas.yml`. El flujo ejecuta `node --test` con Node `24.22.2` al abrir, reabrir o actualizar un pull request hacia `main`.
+- La comprobación «Pruebas de Node.js» del PR #5 pasó en GitHub. El detalle se puede consultar en **Checks → Pruebas de Node.js → Ejecutar las pruebas**.
+
 
 
