@@ -45,5 +45,11 @@ Crear una web sencilla que encuentre recetas según los ingredientes disponibles
 ### Siguiente paso
 Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, sin dependencias externas.
 
+## 2026-12-11 — Prueba automatizada del filtro
+- Rama de trabajo `prueba/filtro-recetas` en Ubuntu 24.04 WSL.
+- `app.test.cjs` usa `node:test` y `node:assert/strict`, incluidos en Node.js. Simula los elementos que necesita `app.js` para ejecutar el filtro.
+- La búsqueda `  ToM  ` comprueba que el filtro recorta espacios, ignora las mayúsculas y encuentra ingredientes por coincidencia parcial. La prueba verifica los títulos de las dos recetas y el contador.
+- Ejecuta `node --test` desde la raíz del repositorio. Resultado en Node `v24.22.2`: una prueba superada y ningún fallo.
+
 
 
