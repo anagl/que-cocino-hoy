@@ -27,7 +27,7 @@ Crear una web sencilla que encuentre recetas según los ingredientes disponibles
 - Commit raíz: `Añade la primera versión del buscador de recetas`.
 - Rama actual: `mejora/contador-resultados`.
 - Commit de la mejora: `Añade contador de recetas y anuncia resultados`.
-- Repositorio remoto de GitHub aún pendiente de crear y conectar.
+- Repositorio público de GitHub: https://github.com/anagl/que-cocino-hoy.
 
 ### Aprendizajes
 - `git status` muestra la rama actual y los cambios.
@@ -36,4 +36,5 @@ Crear una web sencilla que encuentre recetas según los ingredientes disponibles
 - En WSL, la unidad `C:` se puede usar mediante `/mnt/c/`.
 
 ### Siguiente paso
-Crear un repositorio público vacío en GitHub, conectar el repositorio local y subir las ramas `main` y `mejora/contador-resultados`.
+Crear un pull request desde `mejora/contador-resultados` hacia `main`, revisar la propuesta y decidir si se integra.
+
