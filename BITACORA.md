@@ -37,8 +37,13 @@ Crear una web sencilla que encuentre recetas según los ingredientes disponibles
 - Una rama permite trabajar en una mejora sin modificar directamente `main`.
 - En WSL, la unidad `C:` se puede usar mediante `/mnt/c/`.
 
+### Despliegue en Vercel
+- Despliegue inicial en producción desde `main`.
+- URL pública: https://que-cocino-hoy-seven.vercel.app.
+- Verificación manual confirmada por el usuario: el sitio abre y el filtro/contador funcionan.
+- `main` se despliega en producción; las demás ramas usan previews de Vercel.
 ### Siguiente paso
-Conectar el repositorio de GitHub a Vercel y configurar `main` para producción y las ramas de mejora para previews.
+Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, sin dependencias externas.
 
 
 
