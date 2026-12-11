@@ -22,10 +22,10 @@ const searchStatus = document.querySelector("#search-status");
 
 function renderRecipes(recipesToShow) {
   const resultCount = recipesToShow.length;
-  const recipeLabel = resultCount === 1 ? "receta" : "recetas";
+  const recipeLabel = resultCount === 1 ? "receta disponible" : "recetas disponibles";
   searchStatus.textContent = resultCount === 0
     ? "No se encontraron recetas para ese ingrediente."
-    : `${resultCount} ${recipeLabel} disponibles.`;
+    : `${resultCount} ${recipeLabel}.`;
 
   if (recipesToShow.length === 0) {
     recipeList.replaceChildren();
@@ -63,10 +63,17 @@ function renderRecipes(recipesToShow) {
 }
 
 function filterRecipes() {
-  const query = ingredientInput.value.trim().toLocaleLowerCase("es");
+  const queries = ingredientInput.value
+    .toLocaleLowerCase("es")
+    .split(",")
+    .map((query) => query.trim())
+    .filter(Boolean);
+
   const matchingRecipes = recipes.filter((recipe) =>
-    recipe.ingredients.some((ingredient) =>
-      ingredient.toLocaleLowerCase("es").includes(query)
+    queries.every((query) =>
+      recipe.ingredients.some((ingredient) =>
+        ingredient.toLocaleLowerCase("es").includes(query)
+      )
     )
   );
 
