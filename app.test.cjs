@@ -64,3 +64,18 @@ test("muestra un mensaje cuando ningún ingrediente coincide", () => {
     "No se encontraron recetas para ese ingrediente."
   );
 });
+
+test("vuelve a mostrar todas las recetas al borrar la búsqueda", () => {
+  const elements = loadApp();
+  const input = elements["#ingredient"];
+  const recipeList = elements["#recipe-list"];
+
+  input.value = "chocolate";
+  input.input();
+  strictEqual(recipeList.cards.length, 0);
+
+  input.value = "";
+  input.input();
+  strictEqual(recipeList.cards.length, 3);
+  strictEqual(elements["#search-status"].textContent, "3 recetas disponibles.");
+});
