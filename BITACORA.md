@@ -51,5 +51,11 @@ Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, si
 - La búsqueda `  ToM  ` comprueba que el filtro recorta espacios, ignora las mayúsculas y encuentra ingredientes por coincidencia parcial. La prueba verifica los títulos de las dos recetas y el contador.
 - Ejecuta `node --test` desde la raíz del repositorio. Resultado en Node `v24.22.2`: una prueba superada y ningún fallo.
 
+## 2026-12-11 — Prueba del filtro sin resultados
+- Rama de trabajo `prueba/filtro-sin-resultados`.
+- La búsqueda `chocolate` comprueba que se vacía la lista de tarjetas y aparece el mensaje «No se encontraron recetas para ese ingrediente.».
+- Ambas pruebas usan `loadApp()` para empezar con una simulación nueva de la página en cada caso.
+- Resultado de `node --test` en Ubuntu 24.04 WSL con Node `v24.22.2`: dos pruebas superadas y ningún fallo.
+
 
 

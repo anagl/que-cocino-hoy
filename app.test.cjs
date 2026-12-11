@@ -4,7 +4,7 @@ const { join } = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
 
-test("filtra por ingrediente aunque la búsqueda sea parcial y tenga espacios y mayúsculas", () => {
+function loadApp() {
   const elements = {
     "#ingredient": {
       value: "",
@@ -36,7 +36,11 @@ test("filtra por ingrediente aunque la búsqueda sea parcial y tenga espacios y 
 
   const source = readFileSync(join(__dirname, "app.js"), "utf8");
   runInNewContext(source, { document }, { filename: "app.js" });
+  return elements;
+}
 
+test("filtra por ingrediente aunque la búsqueda sea parcial y tenga espacios y mayúsculas", () => {
+  const elements = loadApp();
   const input = elements["#ingredient"];
   input.value = "  ToM  ";
   input.input();
@@ -46,4 +50,17 @@ test("filtra por ingrediente aunque la búsqueda sea parcial y tenga espacios y 
   );
   deepStrictEqual(titles, ["Pasta con tomate", "Ensalada de tomate y queso"]);
   strictEqual(elements["#search-status"].textContent, "2 recetas disponibles.");
+});
+
+test("muestra un mensaje cuando ningún ingrediente coincide", () => {
+  const elements = loadApp();
+  const input = elements["#ingredient"];
+  input.value = "chocolate";
+  input.input();
+
+  strictEqual(elements["#recipe-list"].cards.length, 0);
+  strictEqual(
+    elements["#search-status"].textContent,
+    "No se encontraron recetas para ese ingrediente."
+  );
 });
