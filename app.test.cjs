@@ -79,3 +79,16 @@ test("vuelve a mostrar todas las recetas al borrar la búsqueda", () => {
   strictEqual(recipeList.cards.length, 3);
   strictEqual(elements["#search-status"].textContent, "3 recetas disponibles.");
 });
+
+test("muestra solo las recetas que contienen todos los ingredientes buscados", () => {
+  const elements = loadApp();
+  const input = elements["#ingredient"];
+  input.value = "tomate, queso";
+  input.input();
+
+  const titles = elements["#recipe-list"].cards.map(
+    (card) => card.children[0].textContent
+  );
+  deepStrictEqual(titles, ["Ensalada de tomate y queso"]);
+  strictEqual(elements["#search-status"].textContent, "1 receta disponible.");
+});
