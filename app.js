@@ -18,12 +18,17 @@ const recipes = [
 
 const recipeList = document.querySelector("#recipe-list");
 const ingredientInput = document.querySelector("#ingredient");
+const searchStatus = document.querySelector("#search-status");
 
 function renderRecipes(recipesToShow) {
+  const resultCount = recipesToShow.length;
+  const recipeLabel = resultCount === 1 ? "receta" : "recetas";
+  searchStatus.textContent = resultCount === 0
+    ? "No se encontraron recetas para ese ingrediente."
+    : `${resultCount} ${recipeLabel} disponibles.`;
+
   if (recipesToShow.length === 0) {
-    const message = document.createElement("p");
-    message.textContent = "No hay recetas con ese ingrediente. Prueba con otro.";
-    recipeList.replaceChildren(message);
+    recipeList.replaceChildren();
     return;
   }
 

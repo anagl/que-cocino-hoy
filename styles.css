@@ -56,6 +56,12 @@ section {
   gap: 1rem;
 }
 
+#search-status {
+  min-height: 1.6em;
+  margin-bottom: 0.75rem;
+  color: #4b483f;
+}
+
 #recipe-list article {
   padding: 1.25rem;
   border: 1px solid #ded8cb;
