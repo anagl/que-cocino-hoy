@@ -18,6 +18,7 @@ const recipes = [
 
 const recipeList = document.querySelector("#recipe-list");
 const ingredientInput = document.querySelector("#ingredient");
+const clearSearchButton = document.querySelector("#clear-search");
 const searchStatus = document.querySelector("#search-status");
 
 function renderRecipes(recipesToShow) {
@@ -81,4 +82,9 @@ function filterRecipes() {
 }
 
 ingredientInput.addEventListener("input", filterRecipes);
+clearSearchButton.addEventListener("click", () => {
+  ingredientInput.value = "";
+  filterRecipes();
+  ingredientInput.focus();
+});
 renderRecipes(recipes);

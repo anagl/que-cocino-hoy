@@ -8,6 +8,15 @@ function loadApp() {
   const elements = {
     "#ingredient": {
       value: "",
+      focused: false,
+      addEventListener(event, listener) {
+        this[event] = listener;
+      },
+      focus() {
+        this.focused = true;
+      }
+    },
+    "#clear-search": {
       addEventListener(event, listener) {
         this[event] = listener;
       }
@@ -91,4 +100,22 @@ test("muestra solo las recetas que contienen todos los ingredientes buscados", (
   );
   deepStrictEqual(titles, ["Ensalada de tomate y queso"]);
   strictEqual(elements["#search-status"].textContent, "1 receta disponible.");
+});
+
+test("el botón limpia la búsqueda, restaura las recetas y devuelve el foco", () => {
+  const elements = loadApp();
+  const input = elements["#ingredient"];
+  const button = elements["#clear-search"];
+  const recipeList = elements["#recipe-list"];
+
+  input.value = "tomate, queso";
+  input.input();
+  strictEqual(recipeList.cards.length, 1);
+
+  button.click();
+
+  strictEqual(input.value, "");
+  strictEqual(recipeList.cards.length, 3);
+  strictEqual(elements["#search-status"].textContent, "3 recetas disponibles.");
+  strictEqual(input.focused, true);
 });
