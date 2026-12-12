@@ -39,15 +39,31 @@ section {
   margin-bottom: 2rem;
 }
 
+.search-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
 #ingredient {
   display: block;
   width: min(100%, 28rem);
-  margin-top: 0.4rem;
   padding: 0.75rem 0.9rem;
   border: 1px solid #77736a;
   border-radius: 0.5rem;
   font: inherit;
   background: #fff;
+}
+
+#clear-search {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #315b45;
+  border-radius: 0.5rem;
+  color: #234632;
+  background: #fff;
+  font: inherit;
+  cursor: pointer;
 }
 
 #recipe-list {

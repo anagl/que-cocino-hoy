@@ -62,5 +62,8 @@ Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, si
 - El PR #5 integró `.github/workflows/pruebas.yml`. El flujo ejecuta `node --test` con Node `24.22.2` al abrir, reabrir o actualizar un pull request hacia `main`.
 - La comprobación «Pruebas de Node.js» del PR #5 pasó en GitHub. El detalle se puede consultar en **Checks → Pruebas de Node.js → Ejecutar las pruebas**.
 
-
-
+## 2026-12-11 — Botón para limpiar la búsqueda
+- Rama de trabajo `mejora/boton-limpiar`.
+- El botón «Limpiar búsqueda» vacía el campo de ingredientes, vuelve a mostrar las tres recetas y devuelve el foco al buscador.
+- La prueba reutiliza `loadApp()` para simular una búsqueda y un clic, y comprueba el campo vacío, las tres recetas, el contador y la llamada a `focus()`.
+- Resultado de `node --test` en Ubuntu 24.04 WSL con Node `v24.22.2`: cinco pruebas superadas y ningún fallo.
