@@ -67,3 +67,9 @@ Añadir una prueba automatizada sencilla del filtro usando Node.js integrado, si
 - El botón «Limpiar búsqueda» vacía el campo de ingredientes, vuelve a mostrar las tres recetas y devuelve el foco al buscador.
 - La prueba reutiliza `loadApp()` para simular una búsqueda y un clic, y comprueba el campo vacío, las tres recetas, el contador y la llamada a `focus()`.
 - Resultado de `node --test` en Ubuntu 24.04 WSL con Node `v24.22.2`: cinco pruebas superadas y ningún fallo.
+
+## 2026-12-17 — Ayuda para buscar varios ingredientes
+- Rama de trabajo `mejora/ayuda-ingredientes`.
+- El campo lleva la etiqueta «Ingredientes». La ayuda «Separa los ingredientes con comas» queda visible debajo del buscador y se asocia al campo mediante `aria-describedby`.
+- Comprobación en el navegador: `tomate, queso` muestra solo la ensalada. «Limpiar búsqueda» vuelve a mostrar las tres recetas.
+- Resultado de `node --test`: 0 fallos.
